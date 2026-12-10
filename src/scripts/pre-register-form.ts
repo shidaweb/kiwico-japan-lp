@@ -91,7 +91,7 @@ function validate(form: HTMLFormElement): boolean {
   }
 
   if (!consent) {
-    setFieldError(form, 'consent', '個人情報の取り扱いに同意してください');
+    setFieldError(form, 'consent', '個人情報保護ポリシーへの同意が必要です');
     ok = false;
   }
 
