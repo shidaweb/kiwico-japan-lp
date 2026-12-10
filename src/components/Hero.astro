@@ -12,7 +12,7 @@ const slides = [
 const trust = ['世界累計5千万個以上', '100以上の受賞歴', '日本語ガイド付き'];
 ---
 
-<section data-hero class="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24 lg:pb-28">
+<section data-hero class="relative overflow-hidden pt-[5.5rem] pb-14 md:pt-36 md:pb-24 lg:pb-28">
   <!-- Background: soft color blobs + dot grid -->
   <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
     <div class="absolute inset-0 bg-dots [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]"></div>
@@ -22,30 +22,30 @@ const trust = ['世界累計5千万個以上', '100以上の受賞歴', '日本�
   </div>
 
   <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-    <div class="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+    <div class="grid items-center gap-6 sm:gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
       <!-- Text Content -->
-      <div class="text-center lg:text-left" data-reveal>
-        <span class="mb-6 inline-flex items-center gap-2 rounded-full bg-white/80 py-1.5 pl-1.5 pr-4 text-sm font-medium text-gray-700 ring-1 ring-black/5 backdrop-blur">
+      <div class="text-center lg:text-left">
+        <span class="mb-4 sm:mb-6 inline-flex items-center gap-2 rounded-full bg-white/80 py-1.5 pl-1.5 pr-4 text-sm font-medium text-gray-700 ring-1 ring-black/5 backdrop-blur">
           <span class="rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-bold text-white">NEW</span>
           KiwiCo、まもなく日本上陸
         </span>
 
-        <h1 class="mb-6 text-[2.25rem] font-black leading-[1.25] text-ink sm:text-5xl lg:text-[3.6rem]">
+        <h1 class="mb-4 sm:mb-6 text-[1.9rem] font-black leading-[1.3] text-ink sm:text-5xl lg:text-[3.6rem]">
           世界中で人気の<br class="sm:hidden" /><span class="relative whitespace-nowrap text-emerald-600">STEAM体験<svg class="absolute -bottom-2 left-0 h-3 w-full text-amber-300" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9C40 3 120 1 198 7" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round"/></svg></span>を、<br />日本のご家庭に。
         </h1>
 
-        <p class="mx-auto mb-9 max-w-xl text-lg leading-relaxed text-gray-600 md:text-xl lg:mx-0">
+        <p class="mx-auto mb-6 sm:mb-9 max-w-xl text-[0.95rem] leading-relaxed text-gray-600 sm:text-lg md:text-xl lg:mx-0">
           作って、試して、夢中になる。年齢に合わせた学びのキットが毎月届く、サブスクリプション型のSTEAM教育サービスです。
         </p>
 
         <div class="flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
-          <a href={formAnchor} class="btn-primary px-8 py-4 text-lg">
+          <a href={formAnchor} class="btn-primary px-8 py-3.5 text-base sm:py-4 sm:text-lg">
             事前お申し込みはこちら
             <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
           </a>
-          <a href="#how-it-works" class="btn-ghost px-8 py-4 text-lg">
+          <a href="#how-it-works" class="btn-ghost hidden px-8 py-4 text-lg sm:inline-flex">
             サービスを見る
             <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -53,7 +53,7 @@ const trust = ['世界累計5千万個以上', '100以上の受賞歴', '日本�
           </a>
         </div>
 
-        <ul class="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-gray-600 lg:justify-start">
+        <ul class="mt-5 sm:mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-gray-600 lg:justify-start">
           {trust.map((t) => (
             <li class="flex items-center gap-1.5">
               <svg class="h-4 w-4 text-emerald-600" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
@@ -66,9 +66,9 @@ const trust = ['世界累計5千万個以上', '100以上の受賞歴', '日本�
       </div>
 
       <!-- Hero GIF Carousel -->
-      <div class="relative mx-auto w-full max-w-md lg:max-w-none" id="hero-gif-carousel" data-reveal>
+      <div class="relative order-first mx-auto w-full max-w-md lg:order-none lg:max-w-none" id="hero-gif-carousel">
         <div
-          class="relative aspect-square overflow-hidden rounded-[2.5rem] bg-white shadow-[0_40px_80px_-30px_rgb(15_31_26/0.35)] ring-1 ring-black/5"
+          class="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] sm:aspect-square sm:rounded-[2.5rem] bg-white shadow-[0_40px_80px_-30px_rgb(15_31_26/0.35)] ring-1 ring-black/5"
           role="region"
           aria-roledescription="carousel"
           aria-label="キットの紹介"
@@ -96,14 +96,14 @@ const trust = ['世界累計5千万個以上', '100以上の受賞歴', '日本�
           ))}
 
           <!-- Floating label -->
-          <div class="absolute bottom-4 left-4 flex items-center gap-2 rounded-full bg-white/90 py-1.5 pl-1.5 pr-4 shadow-lg ring-1 ring-black/5 backdrop-blur">
+          <div class="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 flex items-center gap-2 rounded-full bg-white/90 py-1.5 pl-1.5 pr-4 shadow-lg ring-1 ring-black/5 backdrop-blur">
             <span id="hero-slide-age" class="rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-bold text-white">{slides[0].age}</span>
             <p id="hero-slide-label" class="text-sm font-bold text-ink" aria-live="polite">{slides[0].label}</p>
           </div>
         </div>
 
         <!-- Dots -->
-        <div class="mt-5 flex justify-center gap-2">
+        <div class="mt-3 sm:mt-5 flex justify-center gap-2">
           {slides.map((s, i) => (
             <button
               type="button"
