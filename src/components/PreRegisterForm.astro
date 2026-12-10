@@ -210,9 +210,13 @@ const checkInputClass =
             <label class={checkLabelClass}>
               <input id="pre-consent" name="consent" type="checkbox" value="yes" class={checkInputClass} />
               <span>
-                <span class="text-red-500">*</span>
-                同意します（ご回答いただいた情報は、KiwiCo Japan
-                の事前案内およびサービス改善のために利用します）
+                <a
+                  href="https://www.kiwico.com/privacy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-bold text-emerald-700 underline underline-offset-2 hover:text-emerald-800"
+                  >KiwiCoの個人情報保護ポリシー</a
+                >に同意します <span class="text-red-500">*</span>
               </span>
             </label>
             <p class="hidden text-sm text-red-600 mt-1" data-error-for="consent"></p>

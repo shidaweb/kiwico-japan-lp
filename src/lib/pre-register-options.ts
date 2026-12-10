@@ -24,7 +24,6 @@ export const THEME_CHOICES = [
 ] as const;
 
 export const PRICE_CHOICES = [
-  '2,000円未満',
   '2,000〜3,999円',
   '4,000〜5,999円',
   '6,000〜7,999円',
