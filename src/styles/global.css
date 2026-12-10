@@ -1,5 +1,181 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------
+ * Design tokens
+ * ------------------------------------------------------------------ */
+@theme {
+  --font-sans: "Noto Sans JP", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Zen Maru Gothic", "Noto Sans JP", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #0f1f1a;
+  --color-cream: #fbfaf6;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ------------------------------------------------------------------
+ * Base
+ * ------------------------------------------------------------------ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    interpolate-size: allow-keywords;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "palt";
+    letter-spacing: 0.02em;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
+    text-wrap: balance;
+  }
+
+  h1,
+  h2,
+  h3 {
+    word-break: auto-phrase;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-emerald-500);
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+
+  ::selection {
+    background: var(--color-emerald-200);
+    color: var(--color-ink);
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Reusable pieces
+ * ------------------------------------------------------------------ */
+@layer components {
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--color-emerald-700);
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 1.5rem;
+    height: 2px;
+    border-radius: 9999px;
+    background: currentColor;
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--color-ink);
+  }
+
+  .section-lead {
+    margin-top: 1rem;
+    font-size: 1.0625rem;
+    line-height: 1.9;
+    color: var(--color-gray-600);
+  }
+
+  .btn-primary {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    background: var(--color-emerald-600);
+    color: white;
+    font-weight: 700;
+    box-shadow:
+      0 1px 0 0 rgb(255 255 255 / 0.25) inset,
+      0 10px 24px -10px rgb(5 150 105 / 0.7);
+    transition:
+      transform 0.25s var(--ease-out-soft),
+      background-color 0.2s,
+      box-shadow 0.25s;
+  }
+
+  .btn-primary:hover {
+    background: var(--color-emerald-700);
+    transform: translateY(-2px);
+    box-shadow:
+      0 1px 0 0 rgb(255 255 255 / 0.25) inset,
+      0 16px 30px -12px rgb(5 150 105 / 0.8);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-primary svg {
+    transition: transform 0.25s var(--ease-out-soft);
+  }
+
+  .btn-primary:hover svg {
+    transform: translateX(3px);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    background: rgb(255 255 255 / 0.7);
+    color: var(--color-ink);
+    font-weight: 700;
+    box-shadow: 0 0 0 1px rgb(15 31 26 / 0.12) inset;
+    backdrop-filter: blur(8px);
+    transition:
+      background-color 0.2s,
+      box-shadow 0.2s;
+  }
+
+  .btn-ghost:hover {
+    background: white;
+    box-shadow: 0 0 0 1px rgb(15 31 26 / 0.25) inset;
+  }
+
+  .card {
+    border-radius: 1.75rem;
+    background: white;
+    box-shadow:
+      0 0 0 1px rgb(15 31 26 / 0.06),
+      0 1px 2px rgb(15 31 26 / 0.04),
+      0 12px 32px -16px rgb(15 31 26 / 0.12);
+    transition:
+      transform 0.35s var(--ease-out-soft),
+      box-shadow 0.35s var(--ease-out-soft);
+  }
+
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 0 0 1px rgb(15 31 26 / 0.06),
+      0 2px 4px rgb(15 31 26 / 0.04),
+      0 24px 48px -20px rgb(15 31 26 / 0.22);
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Utilities
+ * ------------------------------------------------------------------ */
 @layer utilities {
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
@@ -8,5 +184,81 @@
   .scrollbar-hide {
     -ms-overflow-style: none;
     scrollbar-width: none;
+  }
+
+  .mask-fade-x {
+    mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  }
+
+  .bg-dots {
+    background-image: radial-gradient(rgb(15 31 26 / 0.07) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Scroll reveal (progressive: content is visible without JS)
+ * ------------------------------------------------------------------ */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s var(--ease-out-soft),
+    transform 0.8s var(--ease-out-soft);
+  transition-delay: calc(var(--reveal-i, 0) * 90ms);
+}
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Media logo marquee */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee 32s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* FAQ smooth open */
+details.faq::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 0.35s var(--ease-out-soft),
+    content-visibility 0.35s allow-discrete;
+}
+
+details.faq[open]::details-content {
+  block-size: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+
+  .card,
+  .btn-primary,
+  .btn-primary svg {
+    transition: none;
   }
 }

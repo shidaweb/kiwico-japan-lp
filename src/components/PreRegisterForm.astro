@@ -8,32 +8,34 @@ import {
 } from '../lib/pre-register-options';
 
 const inputClass =
-  'w-full rounded-xl border border-gray-200 px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30';
+  'w-full rounded-2xl border-0 bg-cream px-4 py-3.5 text-ink ring-1 ring-black/10 placeholder:text-gray-400 transition focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600';
 const labelClass = 'block text-sm font-bold text-gray-900 mb-1.5';
 const hintClass = 'text-xs text-gray-500 mt-1';
 const groupBoxClass =
-  'rounded-xl border border-gray-100 bg-gray-50/80 p-4 space-y-3';
-const checkLabelClass = 'flex items-start gap-3 cursor-pointer text-sm text-gray-700';
+  'grid gap-2 sm:grid-cols-2';
+const checkLabelClass = 'flex items-start gap-3 cursor-pointer rounded-2xl bg-cream px-4 py-3 text-sm text-gray-700 ring-1 ring-black/5 transition hover:ring-black/15 has-[:checked]:bg-emerald-50 has-[:checked]:text-ink has-[:checked]:ring-2 has-[:checked]:ring-emerald-600';
 const checkInputClass =
-  'mt-1 h-4 w-4 shrink-0 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500';
+  'mt-0.5 h-4 w-4 shrink-0 rounded accent-emerald-600';
 ---
 
-<section id="pre-register" class="py-16 md:py-24 bg-gray-50 scroll-mt-20">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-10">
-      <span
-        class="inline-block px-4 py-1.5 bg-emerald-100 text-emerald-700 rounded-full text-sm font-medium mb-4"
-      >
+<section id="pre-register" class="relative py-20 md:py-28 scroll-mt-20 overflow-hidden">
+  <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+    <div class="absolute top-20 -left-40 h-96 w-96 rounded-full bg-emerald-200/50 blur-3xl"></div>
+    <div class="absolute bottom-20 -right-40 h-96 w-96 rounded-full bg-amber-200/40 blur-3xl"></div>
+  </div>
+  <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+    <div class="text-center mb-10" data-reveal>
+      <span class="eyebrow">
         事前お申し込み
       </span>
-      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">事前お申し込みフォーム</h2>
-      <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+      <h2 class="section-title">事前お申し込みフォーム</h2>
+      <p class="section-lead max-w-2xl mx-auto">
         KiwiCo Japan にご関心をお寄せいただきありがとうございます。今後のサービス開始情報や先行案内をお届けするため、事前登録を受け付けています。1〜2分でご回答いただけます。
       </p>
     </div>
 
     <div class="max-w-[680px] mx-auto">
-      <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 md:p-10">
+      <div class="card p-6 md:p-10" data-reveal>
         <form id="pre-register-form" class="relative space-y-8" novalidate>
           <p
             class="hidden rounded-lg bg-red-50 text-red-700 text-sm px-4 py-3"
@@ -220,7 +222,7 @@ const checkInputClass =
             <button
               type="submit"
               data-submit-btn
-              class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-4 px-8 shadow-lg shadow-emerald-500/25 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+              class="btn-primary w-full py-4 px-8 text-lg disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none"
             >
               <span data-submit-label>送信する</span>
             </button>

@@ -1,152 +1,127 @@
 ---
 const formAnchor = '#pre-register';
+
+const slides = [
+  { key: 'LAB1ACH-Hero', gif: 'PDP-LAB1ACH-Product-Hero-GIF-2024-08-26_0377.gif', alt: 'アーチェリーキット — 自分で作った弓で的当て', label: 'アーチェリーキット', age: '6〜9歳' },
+  { key: 'K2BOD-Hero', gif: '1000x1000-PDP-K2BOD-Product-Hero-GIF.gif', alt: 'からだの仕組みキット', label: 'からだの仕組みキット', age: '3〜6歳' },
+  { key: 'LAB1SPA-Hero', gif: 'Store-PDP-LAB1SPA-Product-Hero-GIF-2024-09-11_Frame01.gif', alt: 'スピンアートマシン', label: 'スピンアートマシン', age: '6〜9歳' },
+  { key: 'O2LAV-Hero', gif: '1000x1000-PDP-O2LAV-Product-Hero-GIF.gif', alt: 'バブルランプキット', label: 'バブルランプ', age: '6〜9歳' },
+  { key: 'K2REP-Hero', gif: '1000x1000-PDP-K2REP-Product-Hero-GIF.gif', alt: 'レプタイルキット', label: 'レプタイルキット', age: '3〜6歳' },
+];
+
+const trust = ['世界累計5千万個以上', '100以上の受賞歴', '日本語ガイド付き'];
 ---
 
-<section class="relative bg-gradient-to-br from-emerald-50 via-white to-teal-50 overflow-hidden">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 lg:py-32">
-    <div class="grid lg:grid-cols-2 gap-12 items-center">
+<section data-hero class="relative overflow-hidden pt-[5.5rem] pb-14 md:pt-36 md:pb-24 lg:pb-28">
+  <!-- Background: soft color blobs + dot grid -->
+  <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+    <div class="absolute inset-0 bg-dots [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]"></div>
+    <div class="absolute -top-40 -left-32 h-[32rem] w-[32rem] rounded-full bg-emerald-200/60 blur-3xl"></div>
+    <div class="absolute top-20 -right-40 h-[28rem] w-[28rem] rounded-full bg-amber-200/50 blur-3xl"></div>
+    <div class="absolute -bottom-40 left-1/3 h-[24rem] w-[24rem] rounded-full bg-teal-200/40 blur-3xl"></div>
+  </div>
+
+  <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+    <div class="grid items-center gap-6 sm:gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
       <!-- Text Content -->
       <div class="text-center lg:text-left">
-        <!-- Eyebrow -->
-        <span class="inline-block px-4 py-1.5 bg-emerald-100 text-emerald-700 text-sm font-medium rounded-full mb-6">
-          KiwiCo Japan Preview
+        <span class="mb-4 sm:mb-6 inline-flex items-center gap-2 rounded-full bg-white/80 py-1.5 pl-1.5 pr-4 text-sm font-medium text-gray-700 ring-1 ring-black/5 backdrop-blur">
+          <span class="rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-bold text-white">NEW</span>
+          KiwiCo、まもなく日本上陸
         </span>
-        
-        <!-- Headline -->
-        <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-6">
-          世界中で人気の<span class="text-emerald-600">STEAM体験</span>を、<br class="hidden sm:block" />日本のご家庭に。
+
+        <h1 class="mb-4 sm:mb-6 text-[1.9rem] font-black leading-[1.3] text-ink sm:text-5xl lg:text-[3.6rem]">
+          世界中で人気の<br class="sm:hidden" /><span class="relative whitespace-nowrap text-emerald-600">STEAM体験<svg class="absolute -bottom-2 left-0 h-3 w-full text-amber-300" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9C40 3 120 1 198 7" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round"/></svg></span>を、<br />日本のご家庭に。
         </h1>
-        
-        <!-- Supporting Text -->
-        <p class="text-lg md:text-xl text-gray-600 mb-8 max-w-xl mx-auto lg:mx-0">
+
+        <p class="mx-auto mb-6 sm:mb-9 max-w-xl text-[0.95rem] leading-relaxed text-gray-600 sm:text-lg md:text-xl lg:mx-0">
           作って、試して、夢中になる。年齢に合わせた学びのキットが毎月届く、サブスクリプション型のSTEAM教育サービスです。
         </p>
-        
-        <!-- CTAs -->
-        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-          <a
-            href={formAnchor}
-            class="inline-flex items-center justify-center px-8 py-4 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-full shadow-lg hover:shadow-xl transition-all duration-200 text-lg"
-          >
+
+        <div class="flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
+          <a href={formAnchor} class="btn-primary px-8 py-3.5 text-base sm:py-4 sm:text-lg">
             事前お申し込みはこちら
-            <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
           </a>
-          <a 
-            href="#how-it-works"
-            class="inline-flex items-center justify-center px-8 py-4 bg-white hover:bg-gray-50 text-gray-700 font-medium rounded-full border-2 border-gray-200 hover:border-gray-300 transition-all duration-200 text-lg"
-          >
+          <a href="#how-it-works" class="btn-ghost hidden px-8 py-4 text-lg sm:inline-flex">
             サービスを見る
-            <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
             </svg>
           </a>
         </div>
+
+        <ul class="mt-5 sm:mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-gray-600 lg:justify-start">
+          {trust.map((t) => (
+            <li class="flex items-center gap-1.5">
+              <svg class="h-4 w-4 text-emerald-600" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+              </svg>
+              {t}
+            </li>
+          ))}
+        </ul>
       </div>
-      
+
       <!-- Hero GIF Carousel -->
-      <div class="relative lg:order-last" id="hero-gif-carousel">
-        <div class="relative aspect-square rounded-3xl overflow-hidden shadow-2xl bg-white">
-          <!-- Slide 1 -->
-          <div class="hero-slide absolute inset-0 opacity-100 transition-opacity duration-700" data-index="0">
-            <picture>
-              <source srcset="/images/gifs/desktop/LAB1ACH-Hero.webp" type="image/webp" media="(min-width: 640px)" />
-              <source srcset="/images/gifs/mobile/LAB1ACH-Hero.webp" type="image/webp" />
-              <img
-                src="/images/gifs/source/PDP-LAB1ACH-Product-Hero-GIF-2024-08-26_0377.gif"
-                alt="アーチェリーキット — 自分で作った弓で的当て"
-                class="w-full h-full object-cover gif-viewport"
-                loading="eager"
-                fetchpriority="high"
-              />
-            </picture>
-          </div>
+      <div class="relative order-first mx-auto w-full max-w-md lg:order-none lg:max-w-none" id="hero-gif-carousel">
+        <div
+          class="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] sm:aspect-square sm:rounded-[2.5rem] bg-white shadow-[0_40px_80px_-30px_rgb(15_31_26/0.35)] ring-1 ring-black/5"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="キットの紹介"
+        >
+          {slides.map((s, i) => (
+            <div
+              class:list={['hero-slide absolute inset-0 transition-opacity duration-700', i === 0 ? 'opacity-100' : 'opacity-0']}
+              data-index={i}
+              data-label={s.label}
+              data-age={s.age}
+              aria-hidden={i === 0 ? 'false' : 'true'}
+            >
+              <picture>
+                <source srcset={`/images/gifs/desktop/${s.key}.webp`} type="image/webp" media="(min-width: 640px)" />
+                <source srcset={`/images/gifs/mobile/${s.key}.webp`} type="image/webp" />
+                <img
+                  src={`/images/gifs/source/${s.gif}`}
+                  alt={s.alt}
+                  class="h-full w-full object-cover gif-viewport"
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  fetchpriority={i === 0 ? 'high' : undefined}
+                />
+              </picture>
+            </div>
+          ))}
 
-          <!-- Slide 2 -->
-          <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-700" data-index="1">
-            <picture>
-              <source srcset="/images/gifs/desktop/K2BOD-Hero.webp" type="image/webp" media="(min-width: 640px)" />
-              <source srcset="/images/gifs/mobile/K2BOD-Hero.webp" type="image/webp" />
-              <img
-                src="/images/gifs/source/1000x1000-PDP-K2BOD-Product-Hero-GIF.gif"
-                alt="からだの仕組みキット"
-                class="w-full h-full object-cover gif-viewport"
-                loading="lazy"
-              />
-            </picture>
-          </div>
-
-          <!-- Slide 3 -->
-          <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-700" data-index="2">
-            <picture>
-              <source srcset="/images/gifs/desktop/LAB1SPA-Hero.webp" type="image/webp" media="(min-width: 640px)" />
-              <source srcset="/images/gifs/mobile/LAB1SPA-Hero.webp" type="image/webp" />
-              <img
-                src="/images/gifs/source/Store-PDP-LAB1SPA-Product-Hero-GIF-2024-09-11_Frame01.gif"
-                alt="スピンアートマシン"
-                class="w-full h-full object-cover gif-viewport"
-                loading="lazy"
-              />
-            </picture>
-          </div>
-
-          <!-- Slide 4 -->
-          <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-700" data-index="3">
-            <picture>
-              <source srcset="/images/gifs/desktop/O2LAV-Hero.webp" type="image/webp" media="(min-width: 640px)" />
-              <source srcset="/images/gifs/mobile/O2LAV-Hero.webp" type="image/webp" />
-              <img
-                src="/images/gifs/source/1000x1000-PDP-O2LAV-Product-Hero-GIF.gif"
-                alt="バブルランプキット"
-                class="w-full h-full object-cover gif-viewport"
-                loading="lazy"
-              />
-            </picture>
-          </div>
-
-          <!-- Slide 5 -->
-          <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-700" data-index="4">
-            <picture>
-              <source srcset="/images/gifs/desktop/K2REP-Hero.webp" type="image/webp" media="(min-width: 640px)" />
-              <source srcset="/images/gifs/mobile/K2REP-Hero.webp" type="image/webp" />
-              <img
-                src="/images/gifs/source/1000x1000-PDP-K2REP-Product-Hero-GIF.gif"
-                alt="レプタイルキット"
-                class="w-full h-full object-cover gif-viewport"
-                loading="lazy"
-              />
-            </picture>
-          </div>
-
-          <!-- Slide Label -->
-          <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4">
-            <p id="hero-slide-label" class="text-white text-sm font-medium">アーチェリーキット</p>
+          <!-- Floating label -->
+          <div class="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 flex items-center gap-2 rounded-full bg-white/90 py-1.5 pl-1.5 pr-4 shadow-lg ring-1 ring-black/5 backdrop-blur">
+            <span id="hero-slide-age" class="rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-bold text-white">{slides[0].age}</span>
+            <p id="hero-slide-label" class="text-sm font-bold text-ink" aria-live="polite">{slides[0].label}</p>
           </div>
         </div>
 
         <!-- Dots -->
-        <div class="flex justify-center gap-2 mt-4">
-          <button class="w-2.5 h-2.5 rounded-full bg-emerald-500 carousel-dot" data-index="0"></button>
-          <button class="w-2.5 h-2.5 rounded-full bg-gray-300 carousel-dot" data-index="1"></button>
-          <button class="w-2.5 h-2.5 rounded-full bg-gray-300 carousel-dot" data-index="2"></button>
-          <button class="w-2.5 h-2.5 rounded-full bg-gray-300 carousel-dot" data-index="3"></button>
-          <button class="w-2.5 h-2.5 rounded-full bg-gray-300 carousel-dot" data-index="4"></button>
+        <div class="mt-3 sm:mt-5 flex justify-center gap-2">
+          {slides.map((s, i) => (
+            <button
+              type="button"
+              class="carousel-dot h-2.5 rounded-full bg-gray-300 transition-all duration-500 hover:bg-gray-400 w-2.5 data-[active]:w-8 data-[active]:bg-emerald-600"
+              data-index={i}
+              data-active={i === 0 ? '' : undefined}
+              aria-label={`${s.label}を表示`}
+              aria-current={i === 0 ? 'true' : undefined}
+            ></button>
+          ))}
         </div>
 
-        <!-- Decorative Elements -->
-        <div class="pointer-events-none" aria-hidden="true">
-          <div class="absolute -top-4 -right-4 w-24 h-24 bg-emerald-200 rounded-full opacity-50 blur-xl"></div>
-          <div class="absolute -bottom-8 -left-8 w-32 h-32 bg-teal-200 rounded-full opacity-50 blur-xl"></div>
+        <!-- Floating sticker -->
+        <div class="absolute -top-4 -right-2 hidden rotate-6 rounded-2xl bg-amber-300 px-4 py-3 text-center shadow-xl sm:block" aria-hidden="true">
+          <p class="font-display text-xs font-bold text-amber-900">対象年齢</p>
+          <p class="font-display text-lg font-black leading-tight text-ink">3〜9歳</p>
         </div>
       </div>
     </div>
-  </div>
-  
-  <!-- Bottom Wave -->
-  <div class="absolute bottom-0 left-0 right-0">
-    <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
-      <path d="M0 120L60 105C120 90 240 60 360 45C480 30 600 30 720 37.5C840 45 960 60 1080 67.5C1200 75 1320 75 1380 75L1440 75V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="white"/>
-    </svg>
   </div>
 </section>

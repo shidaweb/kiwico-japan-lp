@@ -19,6 +19,8 @@ const ogImageUrl = new URL('/images/gifs/static/LAB1SPA-Hero.jpg', Astro.site ??
 <html lang="ja">
   <head>
     <meta charset="UTF-8" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <meta name="theme-color" content="#fbfaf6" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
@@ -44,7 +46,7 @@ const ogImageUrl = new URL('/images/gifs/static/LAB1SPA-Hero.jpg', Astro.site ??
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-25CLZYLJJM"></script>
@@ -76,19 +78,10 @@ const ogImageUrl = new URL('/images/gifs/static/LAB1SPA-Hero.jpg', Astro.site ??
       }
     </script>
   </head>
-  <body class="font-sans antialiased text-gray-800 bg-white">
+  <body class="font-sans antialiased text-gray-800 bg-cream">
     <slot />
+    <script src="/scripts/reveal.js" defer></script>
     <script src="/scripts/gif-controller.js" defer></script>
     <script src="/scripts/hero-carousel.js" defer></script>
   </body>
 </html>
-
-<style is:global>
-  html {
-    scroll-behavior: smooth;
-  }
-  
-  body {
-    font-family: 'Noto Sans JP', sans-serif;
-  }
-</style>
