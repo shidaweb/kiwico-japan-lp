@@ -5,13 +5,8 @@
   const slides = carousel.querySelectorAll('.hero-slide');
   const dots = carousel.querySelectorAll('.carousel-dot');
   const label = document.getElementById('hero-slide-label');
-  const labels = [
-    'アーチェリーキット',
-    'からだの仕組みキット',
-    'スピンアートマシン',
-    'バブルランプ',
-    'レプタイルキット',
-  ];
+  const age = document.getElementById('hero-slide-age');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (!slides.length || !dots.length) return;
 
@@ -20,41 +15,38 @@
 
   function show(index) {
     if (index === current) return;
+    const nextSlide = slides[index];
+    const nextDot = dots[index];
+    if (!nextSlide || !nextDot) return;
 
     slides.forEach((slide) => {
       slide.classList.remove('opacity-100');
       slide.classList.add('opacity-0');
+      slide.setAttribute('aria-hidden', 'true');
     });
-
     dots.forEach((dot) => {
-      dot.classList.remove('bg-emerald-500');
-      dot.classList.add('bg-gray-300');
+      dot.removeAttribute('data-active');
+      dot.removeAttribute('aria-current');
     });
-
-    const nextSlide = slides[index];
-    const nextDot = dots[index];
-
-    if (!nextSlide || !nextDot) return;
 
     nextSlide.classList.remove('opacity-0');
     nextSlide.classList.add('opacity-100');
+    nextSlide.setAttribute('aria-hidden', 'false');
+    nextDot.setAttribute('data-active', '');
+    nextDot.setAttribute('aria-current', 'true');
 
-    nextDot.classList.remove('bg-gray-300');
-    nextDot.classList.add('bg-emerald-500');
-
-    if (label && labels[index]) {
-      label.textContent = labels[index];
-    }
+    if (label && nextSlide.dataset.label) label.textContent = nextSlide.dataset.label;
+    if (age && nextSlide.dataset.age) age.textContent = nextSlide.dataset.age;
 
     current = index;
   }
 
   function next() {
-    const nextIndex = (current + 1) % slides.length;
-    show(nextIndex);
+    show((current + 1) % slides.length);
   }
 
   function startTimer() {
+    if (reduceMotion) return;
     stopTimer();
     timerId = window.setInterval(next, 4500);
   }
@@ -68,27 +60,21 @@
 
   dots.forEach((dot) => {
     dot.addEventListener('click', () => {
-      const index = Number(dot.dataset.index || 0);
       stopTimer();
-      show(index);
+      show(Number(dot.dataset.index || 0));
       startTimer();
     });
   });
 
-  const observer = new IntersectionObserver(
+  carousel.addEventListener('mouseenter', stopTimer);
+  carousel.addEventListener('mouseleave', startTimer);
+
+  new IntersectionObserver(
     (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          startTimer();
-        } else {
-          stopTimer();
-        }
-      });
+      entries.forEach((entry) => (entry.isIntersecting ? startTimer() : stopTimer()));
     },
     { threshold: 0.3 }
-  );
+  ).observe(carousel);
 
-  observer.observe(carousel);
   startTimer();
 })();
-

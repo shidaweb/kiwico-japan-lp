@@ -6,12 +6,20 @@ const benefits = [
     title: "作りながら、楽しく学べる",
     description:
       "手を動かしながら学ぶことで、子どもの好奇心に火がつきます。遊びの延長で、自然と探究心が育まれます。",
+    webp: "/images/gifs/desktop/LAB1SPA-Hero.webp",
+    gif: "/images/gifs/source/Store-PDP-LAB1SPA-Product-Hero-GIF-2024-09-11_Frame01.gif",
+    alt: "回転しながら絵ができるスピンアートキット",
+    tint: "bg-emerald-100",
   },
   {
     id: "age-fit",
     icon: "🎯",
     title: "年齢に合わせた設計",
     description: "子供の成長に合わせて、達成感を得られる体験を提供します。",
+    webp: "/images/gifs/desktop/K2REP-Hero.webp",
+    gif: "/images/gifs/source/1000x1000-PDP-K2REP-Product-Hero-GIF.gif",
+    alt: "3〜6歳向けのレプタイルパズルキット",
+    tint: "bg-amber-100",
   },
   {
     id: "ready-to-start",
@@ -19,84 +27,48 @@ const benefits = [
     title: "開けたらすぐに始められるデザイン",
     description:
       "必要な材料はすべてキットに含まれています。届いたらすぐに始められるから、忙しいご家庭でも安心。",
+    webp: "/images/gifs/desktop/O2LAV-Collateral.webp",
+    gif: "/images/gifs/source/1000x1000-PDP-O2LAV-Collateral-GIF.gif",
+    alt: "バブルランプキットの同梱物が並んでいる様子",
+    tint: "bg-teal-100",
   },
 ];
 ---
 
-<section class="py-16 md:py-24 bg-white">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<section id="why-kiwico" class="py-20 md:py-28 bg-white">
+  <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
     <!-- Section Header -->
-    <div class="text-center mb-12 md:mb-16">
-      <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-700 text-sm font-medium rounded-full mb-4">
-        選ばれる理由
-      </span>
-      <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-        子供の探究心を育むSTEAMキット。
-      </h2>
-      <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+    <div class="text-center mb-12 md:mb-16" data-reveal>
+      <span class="eyebrow">選ばれる理由</span>
+      <h2 class="section-title">子供の探究心を育むSTEAMキット。</h2>
+      <p class="section-lead max-w-2xl mx-auto">
         忙しいご家庭でも安心。触れて、作って、楽しく学べる科学キット。
       </p>
     </div>
-    
+
     <!-- Benefits Grid -->
-    <div class="grid md:grid-cols-3 gap-8">
+    <div class="grid md:grid-cols-3 gap-6 lg:gap-8" data-reveal-group>
       {benefits.map((benefit) => (
-        <div class="bg-gradient-to-br from-gray-50 to-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow duration-200 border border-gray-100">
-          <div class="text-4xl mb-4">{benefit.icon}</div>
-          <h3 class="text-xl font-bold text-gray-900 mb-3">{benefit.title}</h3>
-          <p class="text-gray-600 leading-relaxed mb-4">{benefit.description}</p>
-
-          {benefit.id === "create-fun" && (
-            <div class="mt-2 aspect-video rounded-xl overflow-hidden bg-gray-50">
-              <picture>
-                <source
-                  srcset="/images/gifs/desktop/LAB1SPA-Hero.webp"
-                  type="image/webp"
-                />
-                <img
-                  src="/images/gifs/source/Store-PDP-LAB1SPA-Product-Hero-GIF-2024-09-11_Frame01.gif"
-                  alt="回転しながら絵ができるスピンアートキット"
-                  class="w-full h-full object-cover gif-viewport"
-                  loading="lazy"
-                />
-              </picture>
+        <article class="card card-hover group overflow-hidden p-3" data-reveal>
+          <div class="aspect-[4/3] overflow-hidden rounded-[1.25rem] bg-gray-50">
+            <picture>
+              <source srcset={benefit.webp} type="image/webp" />
+              <img
+                src={benefit.gif}
+                alt={benefit.alt}
+                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 gif-viewport"
+                loading="lazy"
+              />
+            </picture>
+          </div>
+          <div class="px-4 pt-6 pb-5">
+            <div class={`mb-4 inline-flex h-11 w-11 items-center justify-center rounded-2xl text-2xl ${benefit.tint}`} aria-hidden="true">
+              {benefit.icon}
             </div>
-          )}
-
-          {benefit.id === "age-fit" && (
-            <div class="mt-2 aspect-video rounded-xl overflow-hidden bg-gray-50">
-              <picture>
-                <source
-                  srcset="/images/gifs/desktop/K2REP-Hero.webp"
-                  type="image/webp"
-                />
-                <img
-                  src="/images/gifs/source/1000x1000-PDP-K2REP-Product-Hero-GIF.gif"
-                  alt="3〜6歳向けのレプタイルパズルキット"
-                  class="w-full h-full object-cover gif-viewport"
-                  loading="lazy"
-                />
-              </picture>
-            </div>
-          )}
-
-          {benefit.id === "ready-to-start" && (
-            <div class="mt-2 aspect-video rounded-xl overflow-hidden bg-gray-50">
-              <picture>
-                <source
-                  srcset="/images/gifs/desktop/O2LAV-Collateral.webp"
-                  type="image/webp"
-                />
-                <img
-                  src="/images/gifs/source/1000x1000-PDP-O2LAV-Collateral-GIF.gif"
-                  alt="バブルランプキットの同梱物が並んでいる様子"
-                  class="w-full h-full object-cover gif-viewport"
-                  loading="lazy"
-                />
-              </picture>
-            </div>
-          )}
-        </div>
+            <h3 class="text-xl font-bold text-ink mb-2">{benefit.title}</h3>
+            <p class="text-gray-600 leading-relaxed">{benefit.description}</p>
+          </div>
+        </article>
       ))}
     </div>
   </div>

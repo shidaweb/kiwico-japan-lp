@@ -23,17 +23,17 @@ const awards = [
 ];
 ---
 
-<section class="py-12 bg-emerald-50">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-8">
-      <p class="text-emerald-700 text-sm font-medium">数々の賞を受賞</p>
+<section class="py-16 md:py-20 bg-white">
+  <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+    <div class="text-center mb-10" data-reveal>
+      <span class="eyebrow">数々の賞を受賞</span>
     </div>
     
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6" data-reveal-group>
       {awards.map((award) => (
-        <div class="bg-white p-4 md:p-6 rounded-xl text-center shadow-sm">
+        <div class="rounded-[1.5rem] bg-cream p-5 md:p-7 text-center ring-1 ring-black/5" data-reveal>
           <!-- Icon -->
-          <div class="inline-flex items-center justify-center w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full mb-3">
+          <div class="inline-flex items-center justify-center w-14 h-14 bg-amber-100 text-amber-600 rounded-2xl mb-4">
             {award.icon === "trophy" && (
               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
@@ -57,8 +57,8 @@ const awards = [
           </div>
           
           <!-- Text -->
-          <h3 class="font-bold text-gray-900 text-sm mb-1">{award.title}</h3>
-          <p class="text-emerald-600 text-xs font-medium">{award.year}</p>
+          <h3 class="font-bold text-ink text-sm md:text-base mb-1">{award.title}</h3>
+          <p class="text-emerald-700 text-xs font-bold">{award.year}</p>
         </div>
       ))}
     </div>
